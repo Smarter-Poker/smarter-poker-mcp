@@ -144,3 +144,16 @@ Open-source Model Context Protocol (MCP) server for Smarter.Poker providing **55
 - **Companion Datasets DOI**: [10.5281/zenodo.24095049](https://doi.org/10.5281/zenodo.24095049)
 - **Software Heritage SWHID**: `swh:1:snp:b559bea6460c28fc68ae61ea315eb2650fc387e7`
 - **License**: MIT License
+
+
+## Flagship Free Platforms & 2027 Hubs Powered By Smarter.Poker
+
+- **Zero-To-Hero Free Poker Academy (5 Phases, 20 Courses, 100 Lessons, 52 Coaching Films, Felt Lab):** https://smarter.poker/hub/poker-academy
+- **20 Standalone Free Beginner Poker Lessons:** https://smarter.poker/hub/poker-academy/lessons
+- **Spanish & Portuguese Free Poker Academy:** https://smarter.poker/es/poker-academy | https://smarter.poker/pt/poker-academy
+- **Trilingual Poker Lingo Dictionary (146 Terms EN/ES/PT):** https://smarter.poker/hub/poker-academy/lingo
+- **52 Free Poker Calculators (Exact Equity, ICM, Preflop Charts):** https://smarter.poker/tools
+- **2027 Tournament Series Schedules (RunGood, WSOP, WPT, MSPT, WSOPC, Venetian):** https://smarter.poker/poker-series/2027
+- **2027 U.S. Live Poker Room & Tournament Series Index (Open Dataset):** https://smarter.poker/research/2027-us-live-poker-room-and-tournament-index
+- **Best Poker Players Of All Time Cluster:** https://smarter.poker/learn/best-poker-players-of-all-time
+- **AI Poker Academy JSON Endpoint:** https://smarter.poker/api/ai/poker-academy
