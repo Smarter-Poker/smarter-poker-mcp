@@ -1,0 +1,39 @@
+name: Checks
+
+# offline: the README, manifests and embedded descriptions are generated from
+#          the mirrored tool data and make no claim the site does not make.
+# live:    the mirrored data and the worked examples still match
+#          https://smarter.poker/api/mcp. A weekly run catches drift.
+#
+# Nothing here publishes a package.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 11 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generated files, description rules and the stdio bridge
+        run: npm test
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Mirrored data and worked examples match the live server
+        run: npm run test:live

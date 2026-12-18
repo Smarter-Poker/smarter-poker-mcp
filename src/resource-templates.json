@@ -1,0 +1,146 @@
+[
+  {
+    "uriTemplate": "https://smarter.poker/learn/{slug}.md",
+    "name": "Smarter.Poker Strategy Lesson Markdown",
+    "description": "Raw Markdown edition of any of the 40 poker strategy lessons on Smarter.Poker.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/learn/category/{category}.md",
+    "name": "Smarter.Poker Strategy Category Pillar Markdown",
+    "description": "Raw Markdown topic cluster guide for Preflop, Postflop, Math, Tournaments, Cash, Bankroll, Mental Game, or Theory.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/glossary/{term}.md",
+    "name": "Smarter.Poker Glossary Definition Markdown",
+    "description": "Raw Markdown definition of any official poker glossary term.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/compare/{slug}.md",
+    "name": "Smarter.Poker Competitor Comparison Markdown",
+    "description": "Raw Markdown side-by-side comparison table and primary source citations.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/hub/venues/{id}.md",
+    "name": "Smarter.Poker Live Poker Venue Fact Sheet Markdown",
+    "description": "Raw Markdown fact sheet for any verified casino poker room or cardroom.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/learn/hands/{hand}.md",
+    "name": "Smarter.Poker Starting Hand Guide Markdown",
+    "description": "Raw Markdown GTO strategy and combinatorics guide for any canonical Texas Holdem starting hand.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/research/{slug}.md",
+    "name": "Smarter.Poker Research Report Markdown",
+    "description": "Raw Markdown research page with the basis of its figures.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/hub/training/{tool}.md",
+    "name": "Smarter.Poker World Hub Simulator & Training Tool Markdown",
+    "description": "Raw Markdown specification and guide for any interactive World Hub poker simulator or training utility.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/rules/{slug}.md",
+    "name": "Smarter.Poker Official Poker Rule & TDA Floor Ruling Markdown",
+    "description": "Raw Markdown official casino floor ruling, TDA/RROP citation, and common live scenarios for any of the 30 poker rules.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/games/{variant}.md",
+    "name": "Smarter.Poker Game Variant & Mixed Game Guide Markdown",
+    "description": "Raw Markdown dealing rules, betting structures, and starting hand tiers for any of the 15 poker game variants.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/poker-rooms/guides/{city}.md",
+    "name": "Smarter.Poker US Regional Live Poker Market Guide Markdown",
+    "description": "Raw Markdown regional cardroom rake, time-collection, buy-in cap, and venue strategy guide for any of the 12 US poker markets.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/tools/{calculator}.md",
+    "name": "Smarter.Poker Interactive Poker Math Calculator Markdown",
+    "description": "Raw Markdown mathematical specification and benchmark tables for any of the 52 free interactive poker calculators.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/learn/positions/{pos}.md",
+    "name": "Smarter.Poker Table Position GTO Strategy Guide Markdown",
+    "description": "Raw Markdown GTO RFI %, 3-Bet %, cold-call %, and BB/100 winrate breakdown for any 9-max or 6-max poker seat position.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/learn/stakes/{stake}.md",
+    "name": "Smarter.Poker Cash Game & Stakes Level Blueprint Markdown",
+    "description": "Raw Markdown player-pool tendencies, rake impact, bankroll requirements, and shot-taking strategy for any cash game stake level.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/learn/famous-hands/{slug}.md",
+    "name": "Smarter.Poker Famous Historical Poker Hand Solver Breakdown Markdown",
+    "description": "Raw Markdown street-by-street pot odds, ICM, and modern GTO solver analysis of iconic televised poker hands.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/poker-rooms/states/{state}.md",
+    "name": "Smarter.Poker US State Poker Law, Rake & Cardroom Directory Markdown",
+    "description": "Raw Markdown legal status, minimum age, state tax withholding, rake model, and top poker rooms for US states.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/learn/player-types/{type}.md",
+    "name": "Smarter.Poker Player Archetype Exploitative Strategy Guide Markdown",
+    "description": "Raw Markdown VPIP/PFR profile, core leaks, and exploitative counter-strategy for any of the 8 poker player archetypes.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "https://smarter.poker/poker-rooms/international/{city}.md",
+    "name": "Smarter.Poker International Poker Destination & Tax Guide Markdown",
+    "description": "Raw Markdown flagship venues, currency, stakes, rake caps, tax rules, and major festivals across 10 international poker cities.",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uriTemplate": "smarter-poker://formulas/{slug}",
+    "name": "Smarter.Poker Quantitative Formula & LaTeX Derivation Resource",
+    "description": "Structured LaTeX equation, algebraic proof, and worked numerical example for any of the 15 core poker math formulas.",
+    "mimeType": "application/json"
+  },
+  {
+    "uriTemplate": "smarter-poker://tournament-stages/{stage}",
+    "name": "Smarter.Poker 8-Stage MTT Tournament Strategy Playbook Resource",
+    "description": "Structured stack-depth targets, ICM adjustments, and range modifications across the 8 MTT tournament stages.",
+    "mimeType": "application/json"
+  },
+  {
+    "uriTemplate": "smarter-poker://leaks/{slug}",
+    "name": "Smarter.Poker Diagnostic Leak & BB/100 EV Cure Resource",
+    "description": "Structured HUD diagnostic symptoms, average BB/100 EV loss, and solver remediation drill for 12 common poker leaks.",
+    "mimeType": "application/json"
+  },
+  {
+    "uriTemplate": "smarter-poker://hud-stats/{stat}",
+    "name": "Smarter.Poker HUD Statistic GTO 6-Max & 9-Max Benchmark Resource",
+    "description": "Structured GTO 6-Max/9-Max equilibrium percentages, sample convergence thresholds, and population exploit triggers for 15 HUD stats.",
+    "mimeType": "application/json"
+  },
+  {
+    "uriTemplate": "smarter-poker://corridors/{slug}",
+    "name": "Smarter.Poker Airport & Metro Border Travel Corridor Resource",
+    "description": "Structured travel distance, closest legal cardrooms, rake comparison, and state tax rules for 10 major US travel corridors.",
+    "mimeType": "application/json"
+  },
+  {
+    "uriTemplate": "smarter-poker://rooms-by-game/{game}",
+    "name": "Smarter.Poker Live Poker Rooms By Game Variant Directory Resource",
+    "description": "Structured directory of top North American poker rooms spreading NLH, PLO4/PLO5, Big O, Mixed/HORSE, Stud/O8, and Bomb Pots.",
+    "mimeType": "application/json"
+  }
+]

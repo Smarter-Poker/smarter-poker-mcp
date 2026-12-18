@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 /**
- * Smarter.Poker Model Context Protocol (MCP) Server — Stdio & Remote Bridge (v1.0.7)
+ * Smarter.Poker Model Context Protocol (MCP) server: stdio entry point.
  *
  * Connects local MCP clients (Claude Desktop, Cursor, Windsurf, VS Code, Zed)
- * and Docker introspection runners (Glama, Smithery) over standard input/output
- * (JSON-RPC 2.0) to the Smarter.Poker MCP engine (https://smarter.poker/api/mcp)
- * with embedded 55-tool schemas (`bin/tools-schema.json`), 12 prompt workflows,
- * 18 resource templates, 34 streamer commands, and deterministic local fallback
- * solvers for core poker mathematics.
+ * and Docker introspection runners (Glama, Smithery) over standard
+ * input/output to the Smarter.Poker MCP server at https://smarter.poker/api/mcp.
+ * The tool list is a copy of the server's (`bin/tools-schema.json`, written by
+ * `npm run sync`). Tool calls are forwarded; nothing is computed locally.
  */
 
 import {

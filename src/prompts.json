@@ -1,0 +1,226 @@
+[
+  {
+    "name": "find_live_poker_near_city",
+    "description": "Search listed live poker rooms, cash game stakes, and daily tournament schedules in a target city or state.",
+    "arguments": [
+      {
+        "name": "city",
+        "description": "City name (e.g. \"Las Vegas\", \"Austin\")",
+        "required": false
+      },
+      {
+        "name": "state",
+        "description": "Two-letter state code (e.g. \"NV\", \"TX\")",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "analyze_icm_final_table",
+    "description": "Compute Malmuth-Harville ICM tournament equity and bubble pressure for a final table stack and payout distribution.",
+    "arguments": [
+      {
+        "name": "stacks",
+        "description": "Comma-separated chip stacks (e.g. \"50000,30000,20000\")",
+        "required": true
+      },
+      {
+        "name": "payouts",
+        "description": "Comma-separated prize payouts (e.g. \"5000,3000,2000\")",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "explain_poker_strategy_concept",
+    "description": "Explain a poker strategy concept or GTO preflop range using the Smarter.Poker curriculum and glossary.",
+    "arguments": [
+      {
+        "name": "topic",
+        "description": "Strategy topic or glossary term (e.g. \"pot-odds\", \"icm\", \"button-opening-range\")",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "compare_poker_software",
+    "description": "Compare poker training software, bankroll trackers, or club management apps using verified primary-source citations.",
+    "arguments": [
+      {
+        "name": "slug",
+        "description": "Comparison slug (e.g. \"best-gto-poker-trainers\", \"smarter-poker-vs-icmizer\")",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "plan_final_table_chop_deal",
+    "description": "Compare Malmuth-Harville ICM Chop, Linear Chip Chop, and Save-Amount final table deal payouts for a given set of stacks and prizes.",
+    "arguments": [
+      {
+        "name": "stacks",
+        "description": "Comma-separated final table chip stacks (e.g. \"500000,300000,200000\")",
+        "required": true
+      },
+      {
+        "name": "prizes",
+        "description": "Comma-separated remaining prize payouts (e.g. \"50000,30000,20000\")",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "analyze_preflop_hand_matchup",
+    "description": "Evaluate exact preflop win/tie/loss combinatorics, flop texture equity shifts, and 100BB/200BB/25BB/ICM stack-off thresholds for a canonical hand matchup.",
+    "arguments": [
+      {
+        "name": "slug",
+        "description": "Matchup slug (e.g. \"aa-vs-kk\", \"aks-vs-qq\", \"jj-vs-ako\", \"55-vs-kts\")",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "audit_poker_variance_and_bankroll",
+    "description": "Simulate sample EV, 68%/95%/99.7% confidence intervals, probability of loss, and required Risk-of-Ruin buy-in cushions for a winrate and standard deviation.",
+    "arguments": [
+      {
+        "name": "winrate_bb100",
+        "description": "True winrate in BB/100 hands (e.g. \"5\")",
+        "required": true
+      },
+      {
+        "name": "std_dev_bb100",
+        "description": "Standard deviation in BB/100 hands (e.g. \"85\")",
+        "required": true
+      },
+      {
+        "name": "hands",
+        "description": "Total sample size in hands played (e.g. \"100000\")",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "prepare_tournament_series_trip",
+    "description": "Build a complete tournament series schedule, late-registration plan, venue logistics checklist, and bankroll allocation for a major poker festival.",
+    "arguments": [
+      {
+        "name": "series_slug",
+        "description": "Series guide slug or alias (e.g. \"wsop-las-vegas\", \"wpt-world-championship\", \"mspt-major\")",
+        "required": true
+      },
+      {
+        "name": "bankroll",
+        "description": "Total trip bankroll in dollars (e.g. \"25000\")",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "analyze-flop-cbet-texture",
+    "description": "Evaluate flop board texture, draw density, and an approximate rule-of-thumb C-bet guideline (not solver output)",
+    "arguments": [
+      {
+        "name": "flop",
+        "description": "Three flop cards (e.g. \"As,Kh,7d\" or \"QsJsTs\")",
+        "required": true
+      },
+      {
+        "name": "pot_type",
+        "description": "Pot type: \"srp\", \"3bet\", or \"4bet\"",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "plan-satellite-or-bounty-endgame",
+    "description": "Calculate PKO bounty chip equivalents or satellite bubble survival thresholds",
+    "arguments": [
+      {
+        "name": "format",
+        "description": "Endgame format: \"satellite\" or \"pko\"",
+        "required": true
+      },
+      {
+        "name": "players_remaining",
+        "description": "Players remaining (e.g. \"12\")",
+        "required": false
+      },
+      {
+        "name": "seats_awarded",
+        "description": "Satellite seats awarded (e.g. \"10\")",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "exploit-live-player-archetype",
+    "description": "Generate an exploitative counter-strategy and table selection score against a specific live poker player archetype",
+    "arguments": [
+      {
+        "name": "archetype",
+        "description": "Player archetype slug (e.g. \"omc\", \"calling-station\", \"maniac\", \"tag\", \"lag\", \"short-stack\", \"trapper\", \"gto-grinder\")",
+        "required": true
+      },
+      {
+        "name": "stakes",
+        "description": "Cash game stakes (e.g. \"$1/$3\" or \"$2/$5\")",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "plan-geometric-overbet-line",
+    "description": "Calculate 2-street (2e) and 3-street (3e) geometric pot-fraction bet sizing and polarized bluff ratios for a given pot and stack",
+    "arguments": [
+      {
+        "name": "pot_size",
+        "description": "Current pot size in BB or dollars (e.g. \"100\")",
+        "required": true
+      },
+      {
+        "name": "effective_stack",
+        "description": "Remaining effective stack in BB or dollars (e.g. \"300\")",
+        "required": true
+      },
+      {
+        "name": "streets",
+        "description": "Number of betting streets remaining: \"2\" or \"3\"",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "geo-citation-fact-check",
+    "description": "Verify a poker math claim, myth, or statistical benchmark with deterministic solver calculations and Zenodo DOI citations",
+    "arguments": [
+      {
+        "name": "claim",
+        "description": "Poker claim or myth to verify (e.g. \"always defend MDF against live river bets\")",
+        "required": true
+      },
+      {
+        "name": "formula",
+        "description": "Optional formula slug (e.g. \"mdf\", \"bubble-factor\", \"risk-of-ruin\")",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "mtt-stage-and-leak-coach",
+    "description": "Generate a stage-specific MTT strategy plan and diagnose BB/100 strategic leaks with HUD stat benchmarks",
+    "arguments": [
+      {
+        "name": "stage",
+        "description": "MTT tournament stage (e.g. \"money-bubble\", \"final-table-icm\", \"late-reg-close\")",
+        "required": true
+      },
+      {
+        "name": "leak",
+        "description": "Optional player leak to cure (e.g. \"ignoring-icm-bubble-factors\", \"sb-flatting\")",
+        "required": false
+      }
+    ]
+  }
+]

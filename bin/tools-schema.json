@@ -1,7 +1,7 @@
 [
   {
     "name": "search_poker_venues",
-    "description": "Search verified poker rooms and casinos by name, city, state, or venue type across North America.",
+    "description": "Search listed poker rooms and casinos by name, city, state, or venue type across the United States.",
     "annotations": {
       "title": "Search Live Poker Venues",
       "readOnlyHint": true,
@@ -127,7 +127,7 @@
   },
   {
     "name": "calculate_poker_odds",
-    "description": "Calculate exact equity, win, and tie probabilities for Texas Hold'em and Omaha hands with board runouts.",
+    "description": "Calculate win, tie and equity for Texas Hold'em and Omaha hands, optionally on a board. Every Hold'em spot and every Omaha spot with a flop is enumerated exactly over all remaining boards (method: exact); Omaha before the flop is a random sample (method: sampled, iterations deals) and is labelled as one.",
     "annotations": {
       "title": "Calculate Multiway Poker Hand Equity & Odds",
       "readOnlyHint": true,
@@ -182,7 +182,7 @@
         },
         "iterations": {
           "type": "integer",
-          "description": "Monte Carlo simulation iterations (default: 10000, max: 50000).",
+          "description": "Deals to sample when a spot is too large to enumerate (Omaha before the flop only; default: 10000, max: 50000). Ignored for exact spots.",
           "default": 10000
         }
       },
@@ -222,7 +222,7 @@
   },
   {
     "name": "calculate_icm_payouts",
-    "description": "Calculate Independent Chip Model (ICM) tournament equity in dollars based on stack sizes and prize payouts.",
+    "description": "Calculate Malmuth-Harville Independent Chip Model (ICM) tournament equity in dollars from stack sizes and prize payouts. Exact for up to 12 players; above 12 unequal stacks the result is a seeded simulation estimate and is labelled as one (icm_method, monte_carlo_trials).",
     "annotations": {
       "title": "Calculate Tournament ICM Payout Equity",
       "readOnlyHint": true,
@@ -418,9 +418,9 @@
   },
   {
     "name": "get_research_report",
-    "description": "Retrieve first-party empirical poker industry research reports and dataset benchmarks across all 15 Smarter.Poker studies (US Live Poker Room Rake & Jackpot Benchmark, Daily Tournament Buy-In Index, GTO vs Population Leak Study, Private Club Software Economics, Poker Dealer Toke & Hourly Rate Benchmark, Tournament ICM Bubble Factor & Risk Premium Study, PLO4/PLO5/PLO6 Equity & Variance Study, US Poker Tax W-2G & Session Accounting Benchmark, Cardroom Waitlist Turnover & Table Utilization Benchmark, Private Poker Club Markup & Union Settlement Study, Mystery Bounty vs PKO EV Study, Short Deck 6+ Equity Benchmark, Double-Board PLO Bomb Pot Study, Live Low-Stakes Population Tendencies, Satellite Bubble Survival Math Study).",
+    "description": "Retrieve Smarter.Poker research pages (computed poker math, US tax rules, dated directory data, editorial guides; each states the basis of its figures) across all 15 pages (US Live Poker Room Rake & Jackpot Benchmark, Daily Tournament Buy-In Index, GTO vs Population Leak Study, Private Club Software Economics, Poker Dealer Toke & Hourly Rate Benchmark, Tournament ICM Bubble Factor & Risk Premium Study, PLO4/PLO5/PLO6 Equity & Variance Study, US Poker Tax W-2G & Session Accounting Benchmark, Cardroom Waitlist Turnover & Table Utilization Benchmark, Private Poker Club Markup & Union Settlement Study, Mystery Bounty vs PKO EV Study, Short Deck 6+ Equity Benchmark, Double-Board PLO Bomb Pot Study, Live Low-Stakes Population Tendencies, Satellite Bubble Survival Math Study).",
     "annotations": {
-      "title": "Get Empirical Poker Research Report",
+      "title": "Get Poker Research Report",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -534,7 +534,7 @@
   },
   {
     "name": "calculate_bounty_chip_equity",
-    "description": "Convert a Progressive Knockout (PKO) or Mystery Bounty dollar amount into tournament chip-equivalent value and compute bounty-adjusted required calling equity.",
+    "description": "Convert a Progressive Knockout (PKO) or Mystery Bounty dollar amount into tournament chip-equivalent value (cash won now divided by regular-prize-pool dollars per chip; chip-proportional, no ICM) and compute bounty-adjusted required calling equity.",
     "annotations": {
       "title": "Calculate PKO & Mystery Bounty Chip Equity",
       "readOnlyHint": true,
@@ -559,6 +559,18 @@
           "type": "number",
           "description": "Tournament starting chip stack (default: 10000).",
           "default": 10000
+        },
+        "regular_prize_pool_dollars": {
+          "type": "number",
+          "description": "Optional. Total regular (non-bounty) prize pool in dollars. Give it together with total_chips_in_play to use event totals instead of the per-entry figures."
+        },
+        "retained_bounty_dollars": {
+          "type": "number",
+          "description": "Optional. Bounty money that is NOT paid out when a player is eliminated and so stays attached to chips: per entry, starting bounty x (1 - share paid now), e.g. 25 for a $50 starting bounty in a standard progressive knockout. Use the event total when giving event totals. Default 0 (flat knockout or mystery bounty). With it, a standard PKO starting bounty is one third of a starting stack."
+        },
+        "total_chips_in_play": {
+          "type": "number",
+          "description": "Optional. Total chips in play that share the regular prize pool."
         },
         "pot_chips": {
           "type": "number",
@@ -620,7 +632,7 @@
   },
   {
     "name": "generate_blind_structure",
-    "description": "Generate a TDA-compliant poker tournament blind schedule and starting chip color distribution from starting stack, level duration, target hours, and ante format.",
+    "description": "Generate a poker tournament blind schedule, estimated finish level, colour-up schedule and starting chip breakdown from players, starting stack, level duration, target hours of play, and ante format. Blinds grow geometrically to the finish big blind (total chips / 25, a rule of thumb) across the target hours.",
     "annotations": {
       "title": "Generate Tournament Blind Structure Schedule",
       "readOnlyHint": true,
@@ -631,6 +643,11 @@
     "inputSchema": {
       "type": "object",
       "properties": {
+        "players": {
+          "type": "integer",
+          "description": "Number of entries (default: 18). Sets the total chips in play and so the finish big blind.",
+          "default": 18
+        },
         "starting_stack": {
           "type": "number",
           "description": "Starting tournament chip stack per player (default: 20000).",
@@ -686,7 +703,7 @@
   },
   {
     "name": "get_citation_and_backlink_kit",
-    "description": "Retrieve ready-to-paste HTML backlinks, SVG authority/award badges, Markdown/Substack citations, TwoPlusTwo/CardsChat BBCode, Wikipedia {{cite web}} templates, BibTeX academic records, Zenodo DOIs, Software Heritage SWHIDs, Glama MCP listing, all 18 Twitch/YouTube streamer chatbot commands (!odds, !potodds, !pushfold, !icm, !bounty, !winrate, !plo, !rake, !3bet, !rule, !chop, !outs, !variance, !matchup, !tax, !stake, !iso, !series), and multilingual embeds across 7 languages (en, es, pt, de, fr, it, ja).",
+    "description": "Retrieve ready-to-paste HTML backlinks, SVG authority/award badges, Markdown/Substack citations, TwoPlusTwo/CardsChat BBCode, Wikipedia {{cite web}} templates, BibTeX academic records, Zenodo DOIs, Software Heritage SWHIDs, Glama MCP listing, all 44 Twitch/YouTube streamer chatbot commands (!odds, !potodds, !pushfold, !icm, !bounty, !winrate, !plo, !rake, !3bet, !rule, !chop, !outs, !variance, !matchup, !tax, !stake, !iso, !series, !board, !mratio, !straddle, !sat, !bbj, !position, !math, !iq, !wrap, !latereg, !confidence, !trip, !geo, !table, !exploit, !intl, !3way, !mystery, !bf, !bluffcatch, !barrel, !hu, !bvb, !shot, !formula, !corridor), and multilingual embeds across 7 languages (en, es, pt, de, fr, it, ja).",
     "annotations": {
       "title": "Get Academic DOI Citation & Streamer Backlink Kit",
       "readOnlyHint": true,
@@ -840,15 +857,43 @@
         },
         "promo_drop_dollars": {
           "type": "number",
-          "description": "Additional bad beat / high-hand promotional drop per pot (default: 1).",
+          "description": "Additional bad beat / high-hand promotional drop per pot (default: 1). 0 means no promo drop.",
           "default": 1
+        },
+        "rake_percent": {
+          "type": "number",
+          "description": "Rake percentage taken from each raked pot before the cap (default: 10)."
+        },
+        "hands_per_hour": {
+          "type": "number",
+          "description": "Hands dealt per hour at the table (default: 28)."
+        },
+        "raked_hand_share_percent": {
+          "type": "number",
+          "description": "Share of hands that are raked, in percent (default: 70). Models no-flop-no-drop."
+        },
+        "average_raked_pot_dollars": {
+          "type": "number",
+          "description": "Average size of a raked pot in dollars (default: 16 big blinds)."
+        },
+        "players_at_table": {
+          "type": "integer",
+          "description": "Players at the table sharing the rake equally (default: 9)."
+        },
+        "raked_pots_won_per_hour": {
+          "type": "number",
+          "description": "Optional. Your own raked pots won per hour; replaces the equal share when given."
+        },
+        "time_charge_half_hour_dollars": {
+          "type": "number",
+          "description": "Timed seat charge per half hour in dollars, for comparison (default: 7)."
         }
       }
     }
   },
   {
     "name": "calculate_tournament_chop",
-    "description": "Compute final-table deal payouts comparing Malmuth-Harville ICM Chop, proportional Chip Chop, and Save-Amount Chop (setting aside a trophy cash bonus for 1st place).",
+    "description": "Compute final-table deal payouts comparing Malmuth-Harville ICM Chop, proportional Chip Chop, and a Save Deal (a cash save set aside for the winner; every prize jump is scaled down to fund it and the reduced ladder is split by ICM).",
     "annotations": {
       "title": "Calculate Final Table ICM & Chip Chop Deal",
       "readOnlyHint": true,
@@ -976,7 +1021,7 @@
   },
   {
     "name": "calculate_poker_taxes_w2g",
-    "description": "Calculates US federal/state poker tax liability, net taxable gambling income under Schedule A (itemized session loss deduction capped at winnings) vs Schedule C (professional player business expenses + self-employment tax), and IRS $5,000 Form W-2G reporting thresholds.",
+    "description": "Estimates the US federal income tax a poker profit adds on top of other income (bracket by bracket, no state tax), net taxable gambling income under Schedule A (itemized session loss deduction: 90% Of Losses Deductible, Never More Than Winnings from tax year 2026) vs Schedule C (professional player business expenses + self-employment tax), and a Form W-2G tournament threshold check. Uses tax year 2026 single filer brackets verified against IRS sources on 2026-12-17. Confirm The 2026 Form W-2G Threshold For Poker Tournaments In IRS Publication 1099 Or The Current Form W-2G Instructions: A $2,000 Minimum Reporting Threshold Took Effect For 2026 Payments, And $5,000 Is Only This Calculator's Working Figure. Self-employment tax figures are unverified and must be confirmed in IRS Publication 1099. Not tax advice.",
     "annotations": {
       "title": "Calculate US Poker Taxes & Form W-2G Thresholds",
       "readOnlyHint": true,
@@ -1018,7 +1063,7 @@
         },
         "single_tournament_net_profit_dollars": {
           "type": "number",
-          "description": "Net profit (payout minus buy-in) from a single poker tournament to test the $5,000 IRS Form W-2G threshold (default: 6500).",
+          "description": "Net profit (payout minus buy-in) from a single poker tournament to test against the Form W-2G threshold the calculator uses (default: 6500).",
           "default": 6500
         }
       }
@@ -1072,7 +1117,7 @@
   },
   {
     "name": "calculate_preflop_isolation_raise",
-    "description": "Calculates optimal pre-flop isolation raise sizing (3BB + 1BB per limper + 1BB OOP tax), projected heads-up flop pot size, and effective stack-to-pot ratio (SPR).",
+    "description": "Calculates pre-flop isolation raise sizing from the standard sizing rule (a convention, not solver output: 3BB online or 4BB live, +1BB per limper, +1.0BB online or +1.5BB live out of position, +0.5BB at 150BB or deeper), projected heads-up flop pot size, and effective stack-to-pot ratio (SPR).",
     "annotations": {
       "title": "Calculate Pre-Flop Isolation Raise Sizing & SPR",
       "readOnlyHint": true,
@@ -1096,6 +1141,10 @@
           ],
           "description": "Hero postflop position relative to the limpers: \"IP\" (CO/BTN) or \"OOP\" (SB/BB, default: \"IP\").",
           "default": "IP"
+        },
+        "out_of_position": {
+          "type": "boolean",
+          "description": "Optional alias for position: true means \"OOP\", false means \"IP\". Used when position is not given."
         },
         "effective_stack_bb": {
           "type": "number",
@@ -1132,6 +1181,11 @@
     "inputSchema": {
       "type": "object",
       "properties": {
+        "chip_set_size": {
+          "type": "integer",
+          "description": "Total chip case size (300, 500, or 1000, default: 500).",
+          "default": 500
+        },
         "players": {
           "type": "integer",
           "description": "Number of players in the home game from 2 to 30 (default: 8).",
@@ -1156,11 +1210,6 @@
           ],
           "description": "Denomination preset: \"cash-25-50\" ($0.25/$0.50), \"cash-1-2\" ($1/$2), \"t10000\" (T10,000), or \"t25000\" (T25,000).",
           "default": "cash-1-2"
-        },
-        "chip_set_size": {
-          "type": "integer",
-          "description": "Total chip case size (300, 500, or 1000, default: 500).",
-          "default": 500
         }
       }
     }
@@ -1187,9 +1236,9 @@
   },
   {
     "name": "analyze_flop_board_texture",
-    "description": "Analyzes a 3-card flop (e.g. \"As,Kh,7d\" or \"QsJsTs\") for suit texture (Rainbow, Two-Tone, Monotone), board pairing (Unpaired, Paired, Trips), connectedness, PFR vs BB range/nut advantage, and recommended GTO C-Bet sizing and frequency.",
+    "description": "Analyzes a 3-card flop (e.g. \"As,Kh,7d\" or \"QsJsTs\") for suit texture (Rainbow, Two-Tone, Monotone), board pairing (Unpaired, Paired, Trips), connectedness, exact draw density over all 1,176 holdings, and an approximate rule-of-thumb C-Bet guideline by board class (not solver output).",
     "annotations": {
-      "title": "Analyze Flop Board Texture & GTO C-Bet Sizing",
+      "title": "Analyze Flop Board Texture & C-Bet Guideline",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -1268,7 +1317,7 @@
   },
   {
     "name": "calculate_cash_session_plan",
-    "description": "Computes net hourly cash game profit ($/hr) factoring in BB/100 winrate, hands per hour, casino hourly comps, tips, and session expenses, plus monthly/annual income projection, recommended stop-loss buy-ins, and 5% Risk-of-Ruin bankroll requirement.",
+    "description": "Computes net hourly cash game profit ($/hr) factoring in BB/100 winrate, hands per hour, casino hourly comps, tips, and session expenses, plus monthly/annual income projection, a rule-of-thumb stop-loss in buy-ins, and the 5% Risk-of-Ruin bankroll from the standard formula sd^2 / (2 x winrate) x ln(20).",
     "annotations": {
       "title": "Calculate Cash Game Session Plan & Net Hourly EV",
       "readOnlyHint": true,
@@ -1306,6 +1355,14 @@
         "std_dev_bb100": {
           "type": "number",
           "description": "Standard deviation in BB/100 hands (default 75 for live, 90 for online)"
+        },
+        "winrate_bb_per_hour": {
+          "type": "number",
+          "description": "Optional. Win rate in big blinds per hour, as the session planner page takes it. When given it replaces winrate_bb100 x hands_per_hour / 100 for the hourly figures."
+        },
+        "buy_in_bb": {
+          "type": "number",
+          "description": "Optional. Buy-in depth in big blinds for the stop-loss and buy-in figures (default 100)."
         }
       },
       "required": [
@@ -1366,6 +1423,22 @@
             2
           ],
           "description": "Number of bomb pot boards dealt: 1 (single-board) or 2 (double-board split pot, default 2)"
+        },
+        "limpers_in_pot": {
+          "type": "integer",
+          "description": "Players who have already limped in at the straddle price before the steal raise (default 0)"
+        },
+        "steal_raise_multiple": {
+          "type": "number",
+          "description": "Steal raise total as a multiple of the straddle (default 3.5)"
+        },
+        "steal_raiser": {
+          "type": "string",
+          "enum": [
+            "straddler",
+            "other"
+          ],
+          "description": "Who raises: \"straddler\" (default, risks the raise less the straddle already posted) or \"other\" (a player with nothing posted)"
         }
       }
     }
@@ -1440,7 +1513,7 @@
   },
   {
     "name": "calculate_satellite_bubble_factor",
-    "description": "Computes tournament satellite target seat stack, current seat-lock probability, Satellite Bubble Factor, and the exact calling equity threshold near a \"Win-A-Seat\" milestone or survival bubble.",
+    "description": "Computes exact Malmuth-Harville ICM for an equal-prize satellite: target seat stack, hero seat probability, Satellite Bubble Factor, and the equity needed to call an all-in. Pass all_stacks for an exact table; with only hero_stack, every opponent is assumed to hold an equal share of the other chips. Blinds, position and skill are not modelled.",
     "annotations": {
       "title": "Calculate Satellite Bubble Factor & Seat-Lock Threshold",
       "readOnlyHint": true,
@@ -1470,6 +1543,17 @@
         "seat_package_value_dollars": {
           "type": "number",
           "description": "Dollar value of each prize seat or package (default 10000)"
+        },
+        "all_stacks": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Optional. Every remaining stack, hero first (2 to 18 stacks). When given, players_remaining and total_chips_in_play are taken from this list and the result is exact for the table."
+        },
+        "villain_stack": {
+          "type": "number",
+          "description": "Optional, with all_stacks. The stack of the player moving all in (must be one of the other listed stacks). Defaults to the largest other stack."
         }
       },
       "required": [
@@ -1480,7 +1564,7 @@
   },
   {
     "name": "calculate_bad_beat_jackpot_ev",
-    "description": "Computes live poker Bad Beat Jackpot (BBJ) qualifier hit probability per hand, player/table/room share dollar EV, high-hand promotion EV, and exact breakeven jackpot pool threshold.",
+    "description": "Computes live poker Bad Beat Jackpot (BBJ) qualifier frequency per dealt hand (exactly enumerated showdown ceiling: assumes every hand reaches showdown and both hole cards play, so real tables hit less often), per-seat dollar EV from the payout shares, high-hand promotion EV, and the breakeven jackpot pool from the same formula as the calculator page.",
     "annotations": {
       "title": "Calculate Bad Beat Jackpot & High-Hand Promo EV",
       "readOnlyHint": true,
@@ -1498,6 +1582,7 @@
         "qualifier": {
           "type": "string",
           "enum": [
+            "quads-2s",
             "quads-8s",
             "quads-tens",
             "quads-jacks",
@@ -1505,6 +1590,22 @@
             "aces-full-of-kings"
           ],
           "description": "Minimum losing hand qualifier (default \"aces-full-of-tens\")"
+        },
+        "room_share_percent": {
+          "type": "number",
+          "description": "Percentage of jackpot shared among players at other tables in the room (default 0). The four shares are scaled down if they total more than 100."
+        },
+        "drop_frequency_percent": {
+          "type": "number",
+          "description": "Share of dealt hands that pay the promotional drop (default 85)"
+        },
+        "hands_per_hour": {
+          "type": "number",
+          "description": "Hands dealt per hour at the table (default 30)"
+        },
+        "observed_one_in_hands": {
+          "type": "number",
+          "description": "Optional: the room's own observed jackpot frequency as \"1 in N dealt hands\". Replaces the enumerated showdown ceiling when given."
         },
         "promo_drop_dollars": {
           "type": "number",
@@ -1595,7 +1696,7 @@
   },
   {
     "name": "get_us_state_poker_guide",
-    "description": "Returns legal real-money live and online poker status, minimum casino age, state tax withholding rate, typical cardroom rake model, and top poker cities for top US states, linking to /poker-rooms/states/[state].",
+    "description": "Returns legal real-money live and online poker status, minimum casino age, state tax withholding rate, typical cardroom rake model, and top poker cities for top US states, linking to /poker-rooms/states.",
     "annotations": {
       "title": "Get US State Poker Legal Status, Rake & Tax Guide",
       "readOnlyHint": true,
@@ -1615,7 +1716,7 @@
   },
   {
     "name": "calculate_plo_wrap_outs",
-    "description": "Computes 4-Card and 5-Card Pot-Limit Omaha (PLO) straight wrap outs (13, 16, 17, 20 outs), nut vs dirty outs, flush redraw bonus, and exact hypergeometric turn+river equity %.",
+    "description": "Computes 4-Card and 5-Card Pot-Limit Omaha (PLO) straight wrap hit probabilities (exact hypergeometric turn and turn+river completion for 9 to 20 outs), with enumerated nut outs and exact flop equity against top set for the 13, 17 and 20-out example hands.",
     "annotations": {
       "title": "Calculate PLO Straight Wrap Outs & Redraw Equity",
       "readOnlyHint": true,
@@ -1638,7 +1739,7 @@
             "single",
             "double"
           ],
-          "description": "Flush redraw held alongside the wrap: \"none\", \"single\" (+7 outs), or \"double\" (+14 outs, default: \"none\").",
+          "description": "Flush draw held alongside the wrap: \"none\" or \"single\" (reported as an upper bound of 9 extra outs, because flush outs overlap straight outs; \"double\" is treated as \"single\" since a flop holds one flush draw). Default: \"none\".",
           "default": "none"
         },
         "variant": {
@@ -1655,7 +1756,7 @@
   },
   {
     "name": "calculate_late_reg_icm_ev",
-    "description": "Computes tournament late-registration ICM chip appreciation, instant dollar equity of late entry at 15BB-30BB vs Level 1, and break-even post-entry ROI threshold.",
+    "description": "Prices one tournament late-registration starting stack with exact Malmuth-Harville ICM, assuming every opponent still in holds an equal stack, against a stated payout ladder; returns its dollar value vs Level 1 and the edge needed to break even.",
     "annotations": {
       "title": "Calculate Tournament Late-Registration ICM Equity Boost",
       "readOnlyHint": true,
@@ -1695,6 +1796,22 @@
           "type": "number",
           "description": "Percentage of tournament field paid in the money (default: 15).",
           "default": 15
+        },
+        "total_entries": {
+          "type": "number",
+          "description": "Total entries when registration closes, the late entrant included (default: 400).",
+          "default": 400
+        },
+        "payout_structure": {
+          "type": "string",
+          "description": "Payout curve from the payout calculator: \"top-15\" (default), \"top-10-heavy\", \"top-20-flat\" or \"wta-hu\". Ignored when payouts is given."
+        },
+        "payouts": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Optional explicit prizes in dollars, first place first. When given, they replace the payout curve and their sum is the prize pool."
         }
       }
     }
@@ -1732,7 +1849,7 @@
   },
   {
     "name": "calculate_poker_trip_budget",
-    "description": "Computes total poker festival travel overhead (flights, hotel, food, ground transport), effective expense rake % on planned buy-ins, and break-even gross series winnings required.",
+    "description": "Computes total poker festival travel overhead (flights, hotel, food, ground transport), effective expense rake % (overhead divided by total action including re-entry bullets), and break-even gross series winnings required. Hotel and food are both charged once per night entered.",
     "annotations": {
       "title": "Calculate Poker Trip Travel Overhead & Breakeven Target",
       "readOnlyHint": true,
@@ -1777,6 +1894,21 @@
           "type": "number",
           "description": "Expected pre-expense tournament ROI % (default: 22).",
           "default": 22
+        },
+        "bullets_multiplier": {
+          "type": "number",
+          "description": "Optional. Average bullets fired per planned buy-in, 1 to 3 (default: 1, meaning planned_buyins_dollars is already your total action). Total action = planned buy-ins x this multiplier.",
+          "default": 1
+        },
+        "cash_hours_per_day": {
+          "type": "number",
+          "description": "Optional. Side cash game hours per day (default: 0).",
+          "default": 0
+        },
+        "cash_hourly_dollars": {
+          "type": "number",
+          "description": "Optional. Expected cash game hourly in dollars (default: 0).",
+          "default": 0
         }
       }
     }
@@ -1819,7 +1951,7 @@
   },
   {
     "name": "score_live_table_selection",
-    "description": "Scores live cash game table profitability (S-Tier to F) from recreational VPIP whale count, average stack depth in BB, straddle/bomb-pot frequency, and casino rake cap.",
+    "description": "Grades a live cash game table (S to F) with one rule-of-thumb estimate in BB per hour built from recreational player count, average stack depth in BB, straddle frequency, bomb pots and the rake cap. The output is an estimate from a stated rule (returned with it), not a measured win rate.",
     "annotations": {
       "title": "Score Live Cash Game Table Selection Profitability",
       "readOnlyHint": true,
@@ -1852,15 +1984,23 @@
         },
         "straddle_or_bomb_pot_active": {
           "type": "boolean",
-          "description": "Whether regular straddles or bomb pots are active at the table (default: true).",
+          "description": "Coarse switch used only when straddle_frequency_percent and bomb_pots_per_orbit are both omitted: true is read as straddles on half the hands (50%) and no bomb pots, false as neither (default: true).",
           "default": true
+        },
+        "straddle_frequency_percent": {
+          "type": "number",
+          "description": "Optional. Share of hands straddled, 0 to 100. Overrides straddle_or_bomb_pot_active."
+        },
+        "bomb_pots_per_orbit": {
+          "type": "number",
+          "description": "Optional. Bomb pots per orbit, 0 to 3 (default: 0)."
         }
       }
     }
   },
   {
     "name": "calculate_mtt_session_abi_plan",
-    "description": "Computes MTT tournament grind session total exposure, Average Buy-In (ABI) bankroll ratio, probability of a 0-ITM brick session %, and expected session EV.",
+    "description": "Computes MTT tournament grind session total exposure, Average Buy-In (ABI) bankroll ratio, the probability of zero cashes (1 - ITM)^tournaments from the ITM rate you supply, and expected session profit (exposure x ROI).",
     "annotations": {
       "title": "Calculate MTT Session ABI Exposure & 0-ITM Brick Risk",
       "readOnlyHint": true,
@@ -1888,7 +2028,7 @@
         },
         "itm_rate_percent": {
           "type": "number",
-          "description": "Expected In-The-Money (ITM) cash rate percentage (default: 18).",
+          "description": "Your In-The-Money (ITM) rate: percent of tournaments cashed, re-entries included, 0 to 100 (default: 18). It is used as given, never derived from ROI.",
           "default": 18
         },
         "expected_roi_percent": {
@@ -1926,9 +2066,9 @@
   },
   {
     "name": "get_flop_board_texture_guide",
-    "description": "Returns solver C-bet frequency, optimal sizing, BB check-raise %, range/nut advantage, and turn barrel plan across 12 canonical flop board textures.",
+    "description": "Returns a strategy guide for 12 canonical flop board textures: an approximate rule-of-thumb C-bet guideline taken from the board texture analyzer (not solver output), range and nut advantage notes, and a turn barrel plan.",
     "annotations": {
-      "title": "Get Canonical Flop Board Texture Solver Guide",
+      "title": "Get Flop Board Texture Strategy Guide",
       "readOnlyHint": true,
       "destructiveHint": false,
       "idempotentHint": true,
@@ -1960,6 +2100,629 @@
         "city": {
           "type": "string",
           "description": "International city slug (e.g. \"london\", \"barcelona\", \"rozvadov\", \"monte-carlo\", \"prague\", \"manila\", \"macau\", \"melbourne\", \"montreal\", \"nassau\"). Omit to list all 10 global destinations."
+        }
+      }
+    }
+  },
+  {
+    "name": "calculate_multiway_all_in_ev",
+    "description": "Computes multiway (2 to 6 player) all-in Main Pot and Side Pot chip EV and net profit/loss per player across uneven stacks. With hole_cards it enumerates every board exactly and decides each pot among its eligible players; with typed equities it needs one equity set per pot.",
+    "annotations": {
+      "title": "Calculate 3-Way & 4-Way Multiway All-In Main & Side Pot EV",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stacks": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "All-in stack sizes for 3 or 4 players (e.g. [100, 180, 300]).",
+          "default": [
+            100,
+            180,
+            300
+          ]
+        },
+        "equities_percent": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Main-pot equity percentages for each player summing to ~100 (e.g. [45, 35, 20]). Ignored when hole_cards is given. Side pots need side_pot_equities_percent.",
+          "default": [
+            45,
+            35,
+            20
+          ]
+        },
+        "dead_money": {
+          "type": "number",
+          "description": "Extra dead money from blinds/antes/folds in the center pot (default: 15).",
+          "default": 15
+        },
+        "hole_cards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional. Hold'em hole cards per player in stack order (e.g. [\"As Ah\", \"Kd Kc\", \"Qh Qs\"]). When given, every board is enumerated exactly and equities_percent is ignored."
+        },
+        "board": {
+          "type": "string",
+          "description": "Optional known board cards (3, 4 or 5), used with hole_cards (e.g. \"Kh 7d 2c\")."
+        },
+        "side_pot_equities_percent": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "description": "Optional, typed-equity mode only. One array per side pot (Side Pot 1 first) with the equity of each player eligible for that pot, in player order (e.g. [[81, 19]])."
+        }
+      }
+    }
+  },
+  {
+    "name": "calculate_mystery_bounty_live_pool",
+    "description": "Computes remaining Mystery Bounty tournament envelope EV, chip equivalence (average envelope divided by regular-prize-pool dollars per chip; no ICM) in chips and current big blinds, and, when pot_chips and call_chips are given, the reduced all-in calling equity threshold.",
+    "annotations": {
+      "title": "Calculate Live Mystery Bounty Remaining Pool EV & Chip Equivalence",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "remaining_bounty_pool_dollars": {
+          "type": "number",
+          "description": "Total unpulled dollar value remaining in the Mystery Bounty pool (default: 120000).",
+          "default": 120000
+        },
+        "envelopes_remaining": {
+          "type": "integer",
+          "description": "Number of unopened mystery envelopes / players remaining in the bounty phase (default: 40).",
+          "default": 40
+        },
+        "top_bounty_remaining_dollars": {
+          "type": "number",
+          "description": "Largest top mystery envelope still live in the drum (default: 50000).",
+          "default": 50000
+        },
+        "regular_prize_pool_remaining_dollars": {
+          "type": "number",
+          "description": "Remaining regular payout prize pool in dollars (default: 150000).",
+          "default": 150000
+        },
+        "total_chips_in_play": {
+          "type": "number",
+          "description": "Total tournament chips currently in play across all tables (default: 4000000).",
+          "default": 4000000
+        },
+        "big_blind_chips": {
+          "type": "number",
+          "description": "Current Big Blind level in chips (default: 4000).",
+          "default": 4000
+        },
+        "pot_chips": {
+          "type": "number",
+          "description": "Optional. Chips in the pot before the call. Give it with call_chips to get required calling equity."
+        },
+        "call_chips": {
+          "type": "number",
+          "description": "Optional. Chips to call the all-in."
+        }
+      }
+    }
+  },
+  {
+    "name": "calculate_bubble_factor_matrix",
+    "description": "Computes the pairwise N x N final table or money-bubble Malmuth-Harville ICM Bubble Factor Matrix, risk premium %, and required all-in calling equity for every player matchup.",
+    "annotations": {
+      "title": "Calculate Pairwise Final Table ICM Bubble Factor Matrix",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stacks": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Array of player chip stacks, 2 to 9 players (e.g. [50, 32, 22, 8]).",
+          "default": [
+            50,
+            32,
+            22,
+            8
+          ]
+        },
+        "payouts": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Array of tournament prize payouts, best place first; a place that pays nothing is 0 (e.g. [45000, 30000, 18000, 11000]).",
+          "default": [
+            45000,
+            30000,
+            18000,
+            11000
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "calculate_river_bluff_catch_ev",
+    "description": "Computes river bluff-catching EV, Minimum Defense Frequency (MDF), optimal polarized bluff ratio Alpha, and card-removal blocker adjustment against an opponent river bet.",
+    "annotations": {
+      "title": "Calculate River Bluff-Catch EV, MDF & Blocker Removal",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pot_size": {
+          "type": "number",
+          "description": "Pot size before villain river bet (default: 100).",
+          "default": 100
+        },
+        "bet_size": {
+          "type": "number",
+          "description": "Villain river bet size (default: 75).",
+          "default": 75
+        },
+        "villain_value_combos": {
+          "type": "number",
+          "description": "Estimated number of unblocked value combos in villain range (default: 18).",
+          "default": 18
+        },
+        "villain_bluff_combos": {
+          "type": "number",
+          "description": "Estimated number of bluff combos in villain range (default: 9).",
+          "default": 9
+        },
+        "hero_blocks_value_combos": {
+          "type": "number",
+          "description": "Number of villain value combos removed by hero blockers (default: 3).",
+          "default": 3
+        },
+        "hero_blocks_bluff_combos": {
+          "type": "number",
+          "description": "Number of villain bluff combos removed by hero blockers (default: 0).",
+          "default": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "calculate_multi_street_barrel_ev",
+    "description": "Computes Flop-Turn-River multi-street cumulative fold equity, street-by-street pot growth, and triple-barrel breakeven bluff threshold across three bet sizings.",
+    "annotations": {
+      "title": "Calculate Flop-Turn-River Multi-Street Barrel EV & Fold Equity",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "starting_pot": {
+          "type": "number",
+          "description": "Flop starting pot size in BB or dollars (default: 6.5).",
+          "default": 6.5
+        },
+        "flop_bet_pct": {
+          "type": "number",
+          "description": "Flop C-Bet size as percentage of pot (default: 33).",
+          "default": 33
+        },
+        "turn_bet_pct": {
+          "type": "number",
+          "description": "Turn barrel size as percentage of pot (default: 75).",
+          "default": 75
+        },
+        "river_bet_pct": {
+          "type": "number",
+          "description": "River barrel size as percentage of pot (default: 100).",
+          "default": 100
+        },
+        "flop_fold_pct": {
+          "type": "number",
+          "description": "Expected villain fold % on the flop (default: 38).",
+          "default": 38
+        },
+        "turn_fold_pct": {
+          "type": "number",
+          "description": "Expected villain fold % on the turn (default: 44).",
+          "default": 44
+        },
+        "river_fold_pct": {
+          "type": "number",
+          "description": "Expected villain fold % on the river (default: 48).",
+          "default": 48
+        },
+        "hero_equity_pct": {
+          "type": "number",
+          "description": "Optional hero showdown equity % when called on all three streets (default: 0, a pure bluff).",
+          "default": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "solve_heads_up_push_fold_nash",
+    "description": "Returns the heads-up push or fold Nash equilibrium (small blind push and big blind call ranges and frequencies) for 1BB to 20BB, with or without a big blind ante. The 3-max button role returns an approximate single-caller chart, not Nash.",
+    "annotations": {
+      "title": "Heads-Up 1BB-20BB Push Or Fold Nash Equilibrium",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stack_bb": {
+          "type": "number",
+          "description": "Effective stack depth in whole Big Blinds (1 to 20, default: 12).",
+          "default": 12
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "sb_push",
+            "bb_call",
+            "btn_3max_push"
+          ],
+          "description": "Action role: sb_push (HU small blind push), bb_call (HU big blind call vs push), or btn_3max_push (3-max button push: approximate chart, not Nash).",
+          "default": "sb_push"
+        },
+        "ante_pct_bb": {
+          "type": "number",
+          "description": "Ante: 0 means no ante; any positive value means a big blind ante of 1BB dead money (default: 25).",
+          "default": 25
+        }
+      }
+    }
+  },
+  {
+    "name": "solve_blind_vs_blind_matrix",
+    "description": "Returns exact big blind pot odds and minimum defence frequency against a small blind open, plus an approximate rule-of-thumb hand chart (not a solver output) for 25BB, 50BB or 100BB.",
+    "annotations": {
+      "title": "Small Blind Vs Big Blind (BvB) Pot Odds, MDF & Approximate Chart",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stack_bb": {
+          "type": "number",
+          "description": "Effective BvB stack depth in Big Blinds; the nearest of 25, 50 or 100 is used (default: 100).",
+          "default": 100
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "cash_raked",
+            "mtt_ante"
+          ],
+          "description": "Chart node: cash_raked (small blind raise or fold at 3.0BB) or mtt_ante (small blind raise, limp or fold at 3.5BB). Rake and antes themselves are not modelled.",
+          "default": "cash_raked"
+        }
+      }
+    }
+  },
+  {
+    "name": "calculate_bankroll_shot_taking_plan",
+    "description": "Computes a two-tier bankroll shot-taking plan: the move-down floor (bankroll minus the stop-loss budget), the probability of gaining the stick target before hitting the floor for a Brownian bankroll with the given winrate and standard deviation, base-stake rebuild hours, and Risk of Ruin %.",
+    "annotations": {
+      "title": "Calculate Two-Tier Bankroll Shot-Taking & Stop-Loss Plan",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "current_bankroll_dollars": {
+          "type": "number",
+          "description": "Current total poker bankroll in dollars (default: 12000).",
+          "default": 12000
+        },
+        "current_stake_buyin_dollars": {
+          "type": "number",
+          "description": "Standard 100BB buy-in at current base stake in dollars (e.g. 300 for $1/$3, default: 300).",
+          "default": 300
+        },
+        "target_stake_buyin_dollars": {
+          "type": "number",
+          "description": "Standard 100BB buy-in at target higher stake in dollars (e.g. 500 for $2/$5, default: 500).",
+          "default": 500
+        },
+        "shot_buyins_allocated": {
+          "type": "integer",
+          "description": "Number of higher-stake buy-ins risked on the shot before dropping back down (default: 3).",
+          "default": 3
+        },
+        "expected_winrate_bb100": {
+          "type": "number",
+          "description": "Projected winrate at target stake in BB/100 (default: 5). Zero and negative values are accepted.",
+          "default": 5
+        },
+        "base_stake_winrate_bb100": {
+          "type": "number",
+          "description": "Winrate at the current base stake in BB/100, used for rebuild hours and base risk of ruin (default: same as expected_winrate_bb100)."
+        },
+        "std_dev_bb100": {
+          "type": "number",
+          "description": "Standard deviation in BB/100 used for every probability (default: 85).",
+          "default": 85
+        },
+        "stick_target_buyins": {
+          "type": "number",
+          "description": "Higher-stake buy-ins gained that count as the shot sticking (default: 5).",
+          "default": 5
+        },
+        "hands_per_hour": {
+          "type": "number",
+          "description": "Hands per hour at the base stake, used for rebuild hours (default: 30).",
+          "default": 30
+        }
+      }
+    }
+  },
+  {
+    "name": "lookup_poker_math_formula",
+    "description": "Queries the Smarter.Poker quantitative formulas encyclopedia for LaTeX equations, algebraic derivations, and worked numerical examples.",
+    "annotations": {
+      "title": "Look Up Poker Math Formula With LaTeX & Worked Example",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "formula": {
+          "type": "string",
+          "description": "Formula slug or keyword (e.g. \"pot-odds\", \"mdf\", \"alpha\", \"polarized-bluff-ratio\", \"spr\", \"geometric-sizing\", \"ev\", \"icm-malmuth-harville\", \"bubble-factor\", \"pko-bounty-chips\", \"m-ratio\", \"hypergeometric-outs\", \"risk-of-ruin\", \"kelly-criterion\", \"standard-error-ci\"). Omit to list all 15 formulas."
+        }
+      }
+    }
+  },
+  {
+    "name": "lookup_mtt_tournament_stage_strategy",
+    "description": "Queries the 8 Multi-Table Tournament (MTT) stages playbook from Level 1 Deepstack through Ante Kick-In, Late-Reg Close, Money Bubble, Pay-Jump Ladders, Final Table Bubble, Final Table ICM, and Heads-Up.",
+    "annotations": {
+      "title": "Look Up 8-Stage MTT Tournament Playbook Strategy",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "description": "MTT stage slug or number (e.g. \"early-deepstack\", \"ante-kick-in\", \"late-reg-close\", \"money-bubble\", \"in-the-money-laddering\", \"final-table-bubble\", \"final-table-icm\", \"heads-up-title\"). Omit to list all 8 stages."
+        }
+      }
+    }
+  },
+  {
+    "name": "diagnose_poker_leak_cure",
+    "description": "Diagnoses 12 common live and online poker strategic leaks, quantifying average EV loss in BB/100, HUD diagnostic symptoms, and step-by-step solver cures.",
+    "annotations": {
+      "title": "Diagnose Poker Strategic Leak & BB/100 EV Cure",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "leak": {
+          "type": "string",
+          "description": "Leak slug or keyword (e.g. \"open-limping\", \"sb-flatting\", \"over-defending-bb-vs-ep\", \"one-and-done-cbet\", \"never-check-raising-flops\", \"over-calling-river-bets\", \"tiny-multiway-value-bets\", \"ignoring-icm-bubble-factors\", \"missing-thin-river-value\", \"autopilot-3bet-sizing\", \"chasing-non-nut-plo-draws\", \"playing-tilted-past-stop-loss\"). Omit to list all 12 leaks."
+        }
+      }
+    }
+  },
+  {
+    "name": "lookup_hud_stat_gto_benchmark",
+    "description": "Returns GTO 6-Max and 9-Max target ranges, sample-size convergence requirements, and population exploitative thresholds for 15 core poker HUD statistics.",
+    "annotations": {
+      "title": "Look Up Poker HUD Stat GTO 6-Max/9-Max Benchmarks",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "stat": {
+          "type": "string",
+          "description": "HUD stat code or slug (e.g. \"vpip\", \"pfr\", \"three-bet\", \"fold-to-three-bet\", \"four-bet\", \"ats-steal\", \"fold-bb-to-steal\", \"flop-cbet\", \"fold-to-flop-cbet\", \"turn-cbet\", \"check-raise-flop\", \"wtsd\", \"wsd\", \"wwsf\", \"aggression-frequency\"). Omit to list all 15 HUD stats."
+        }
+      }
+    }
+  },
+  {
+    "name": "verify_poker_myth_claim",
+    "description": "Fact-checks common poker myths and misconceptions with combinatorial mathematics, empirical database evidence, and GTO solver equilibrium proof.",
+    "annotations": {
+      "title": "Fact-Check & Debunk Poker Myth With Solver Proof",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "type": "string",
+          "description": "Myth slug or natural-language claim to verify (e.g. \"online-poker-rigged-action-flops\", \"raise-for-information\", \"never-go-broke-in-limped-pot\", \"always-defend-mdf-against-population\", \"pocket-jacks-lose-most-of-the-time\", \"late-reg-is-always-bad\", \"straddling-is-plus-ev\", \"tipping-and-rake-dont-affect-gto\"). Omit to list all 15 debunked myths."
+        }
+      }
+    }
+  },
+  {
+    "name": "lookup_poker_travel_corridor",
+    "description": "Returns the closest legal live poker rooms, drive/flight distance, state tax rules, and rake models for 10 major US metro and airport border corridors.",
+    "annotations": {
+      "title": "Look Up Closest Legal Live Poker Rooms By Travel Corridor",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "corridor": {
+          "type": "string",
+          "description": "Travel corridor slug or metro/airport name (e.g. \"nyc-to-parx-borgata-wind-creek\", \"atlanta-to-cherokee-and-florida\", \"chicago-to-rivers-and-hammond\", \"dallas-to-winstar-choctaw-tch\", \"boston-to-encore-and-foxwoods\", \"dc-to-mgm-national-harbor-live\", \"seattle-to-tulalip-and-portland\", \"las-vegas-las-airport-corridor\", \"lax-to-commerce-and-hustler\", \"fll-mia-to-seminole-hard-rock\"). Omit to list all 10 corridors."
+        }
+      }
+    }
+  },
+  {
+    "name": "batch_solve_poker_spots",
+    "description": "Solves an array of up to 20 poker mathematics spots across any calculator in one deterministic batch call, returning calculations, If/Then/Because rules, and canonical permalinks.",
+    "annotations": {
+      "title": "Batch Solve Up To 20 Poker Math Spots In One Call",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "spots": {
+          "type": "array",
+          "description": "Array of up to 20 spot objects: [{ tool: \"pot-odds-calculator\", params: { pot: 100, bet: 50 } }, ...].",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "search_us_daily_tournaments",
+    "description": "Searches live U.S. daily and nightly poker tournaments across 38+ active states with venue type, buy-in, guarantee, start time, and canonical Smarter.Poker URLs.",
+    "annotations": {
+      "title": "Search Live U.S. Daily & Nightly Poker Tournaments",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "description": "Optional 2-letter U.S. state code or state slug (e.g. \"NV\", \"texas\", \"FL\")."
+        },
+        "query": {
+          "type": "string",
+          "description": "Optional venue, city, tournament name, or game type filter (e.g. \"Las Vegas\", \"PLO\", \"Wynn\")."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows to return (default 25, max 200).",
+          "default": 25
+        }
+      }
+    }
+  },
+  {
+    "name": "get_us_poker_series_calendar",
+    "description": "Queries the complete 680+ U.S. poker series calendar (2026-2027 stops, buy-ins, guarantees, and structure links) plus all 12 dedicated 2027 major poker series planning hubs.",
+    "annotations": {
+      "title": "Query Complete U.S. Poker Series Calendar & 2027 Hubs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "description": "Optional 2-letter U.S. state code (e.g. \"NV\", \"FL\", \"TX\")."
+        },
+        "query": {
+          "type": "string",
+          "description": "Optional series or venue search term (e.g. \"WSOP\", \"RunGood\", \"Wynn\", \"Venetian\")."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum series rows to return (default 25, max 200).",
+          "default": 25
+        }
+      }
+    }
+  },
+  {
+    "name": "list_us_poker_tours",
+    "description": "Lists all 35 canonical deduplicated U.S. traveling poker tours and premier casino series brands (WSOP, WPT, WSOPC, MSPT, RGPS, PGT, NAPT, Wynn, Venetian, Seminole Hard Rock, Borgata, Lodge) with stop counts and buy-in ranges.",
+    "annotations": {
+      "title": "List All Canonical U.S. Poker Tours",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Optional tour code or brand name filter (e.g. \"RGPS\", \"MSPT\", \"WPT\")."
+        },
+        "traveling": {
+          "type": "boolean",
+          "description": "Optional filter for traveling national/regional tours only."
         }
       }
     }

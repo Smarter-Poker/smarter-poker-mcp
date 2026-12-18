@@ -1,0 +1,5 @@
+{
+  "name": "smarter-poker-mcp-server",
+  "version": "2.2.0",
+  "endpoint": "https://smarter.poker/api/mcp"
+}

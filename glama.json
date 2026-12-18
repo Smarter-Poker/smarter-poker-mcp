@@ -1,9 +1,11 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
-  "maintainers": ["Smarter-Poker"],
-  "version": "1.0.7",
-  "toolsCount": 55,
-  "promptsCount": 12,
-  "resourceTemplatesCount": 18,
-  "streamerCommandsCount": 34
+  "maintainers": [
+    "Smarter-Poker"
+  ],
+  "version": "1.0.8",
+  "toolsCount": 73,
+  "promptsCount": 14,
+  "resourceTemplatesCount": 24,
+  "streamerCommandsCount": 44
 }
